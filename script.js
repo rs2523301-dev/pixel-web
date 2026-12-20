@@ -2,46 +2,30 @@
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
 
-// Mobile navigation
-menuToggle.addEventListener("click", () => {
-  const isOpen = navMenu.classList.toggle("active");
-
-  menuToggle.setAttribute("aria-expanded", isOpen);
-});
-
-// Close menu after clicking a link
-document.querySelectorAll(".nav a").forEach(link => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
   });
-});
 
-// Automatic copyright year
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-// WhatsApp contact setup
-// Replace with your business WhatsApp number.
-// Include country code 91, without + or spaces.
-const whatsappNumber = "91XXXXXXXXXX";
-
-document.querySelectorAll(".whatsapp-link").forEach(button => {
-  button.addEventListener("click", event => {
-    event.preventDefault();
-
-    if (whatsappNumber.includes("X")) {
-      alert("Please add your WhatsApp number in script.js first.");
-      return;
-    }
-
-    const message = encodeURIComponent(
-      "Hello PIXEL WEB! I am interested in getting a website for my business. Please share more details."
-    );
-
-    const url =
-      `https://wa.me/${whatsappNumber}?text=${message}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
+  document.querySelectorAll(".nav a").forEach(link => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
   });
+}
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
+
+const whatsappNumber = "917453829804";
+const message = encodeURIComponent(
+  "Hello PIXEL WEB, I want to discuss a website project."
+);
+
+document.querySelectorAll(".whatsapp-link").forEach(link => {
+  link.href = `https://wa.me/${whatsappNumber}?text=${message}`;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
 });
